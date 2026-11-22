@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sentinel-lolbins
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements-render.txt
+    startCommand: streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
+      - key: STREAMLIT_THEME_BASE
+        value: dark
+      - key: STREAMLIT_THEME_PRIMARY_COLOR
+        value: "#ff3b3b"
+      - key: STREAMLIT_THEME_BACKGROUND_COLOR
+        value: "#050608"
+      - key: STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR
+        value: "#12141a"
+      - key: STREAMLIT_THEME_TEXT_COLOR
+        value: "#e7e9ee"

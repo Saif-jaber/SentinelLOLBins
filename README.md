@@ -123,7 +123,18 @@ The evaluated prototype is complete:
 
 Known limitations: the VM sample is very small, and the XGBoost model flagged every VM event because 14 features are unavailable in raw Sysmon and the feature distribution differs from training. The rules are high-precision but low-recall evidence. Encoder-run package versions were not captured. The synthetic data is parametric, so grouping reduces template leakage but does not remove it. The manual dashboard scorer is an out-of-distribution triage aid and is not part of the offline evaluation.
 
-## 12. References
+## 12. Public demo on Render
+
+`render.yaml` is a Render Blueprint that serves `dashboard/app.py` as a Streamlit web service, so the dashboard is reachable from any device with a browser.
+
+1. Push this repository to GitHub (the GitHub remote stays the source of truth).
+2. In Render, choose **New + → Blueprint**, connect the GitHub repository, then **Apply**.
+3. Render creates the `sentinel-lolbins` web service, installs `requirements-render.txt`, binds Streamlit to `$PORT`, and shows the public `onrender.com` URL.
+4. Later pushes to `main` redeploy the service automatically.
+
+`requirements-render.txt` contains only the packages the dashboard needs at runtime. The research stack stays in `requirements.txt` and `requirements-lock.txt`; `torch` and `transformers` are deliberately not installed on the host because the SecureBERT embeddings were precomputed. The free plan sleeps after roughly 15 minutes of inactivity, so the first request after an idle period can take a few seconds.
+
+## 13. References
 
 - WinLOLBIN-GT dataset: https://doi.org/10.5281/zenodo.20533434
 - MITRE ATT&CK: https://attack.mitre.org/
